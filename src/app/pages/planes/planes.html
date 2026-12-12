@@ -1,4 +1,179 @@
 <section class="paso" aria-labelledby="titulo-planes">
-  <h1 id="titulo-planes" class="paso__titulo">Planes y comparación</h1>
-  <p class="paso__descripcion">Pantalla en construcción (siguiente paso).</p>
+  <div class="paso__encabezado">
+    <h1 id="titulo-planes" class="paso__titulo">Elige tu plan</h1>
+    <p class="paso__descripcion">
+      Estos precios son estimados según la información que nos diste. Puedes comparar planes antes de elegir.
+    </p>
+    <p class="paso__contexto">
+      Cotización para: <strong>{{ etiquetaCobertura() }}</strong>
+    </p>
+  </div>
+
+  <div class="filtros" aria-label="Filtrar por nivel">
+    <span class="filtros__label">Nivel:</span>
+    <div class="filtros__opciones">
+      @for (nivel of niveles; track nivel) {
+        <button
+          type="button"
+          class="filtro-btn"
+          [class.filtro-btn--activo]="filtroNivel() === nivel"
+          (click)="setFiltro(nivel)"
+          [attr.aria-pressed]="filtroNivel() === nivel"
+        >
+          {{ nivel }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (mensajeError()) {
+    <p class="mensaje-error" role="alert">{{ mensajeError() }}</p>
+  }
+
+  <div class="planes-grid">
+    @for (item of planesFiltrados(); track item.plan.id) {
+      <article class="plan-card" [class.plan-card--seleccionado]="planSeleccionadoId() === item.plan.id">
+        <div class="plan-card__top">
+          <p class="plan-card__nivel">{{ item.plan.nivel }}</p>
+          <label class="comparar-check">
+            <input
+              type="checkbox"
+              [checked]="estaEnComparacion(item.plan.id)"
+              (change)="toggleComparacion(item.plan.id)"
+              [attr.aria-label]="'Comparar ' + item.plan.nombre"
+            />
+            <span>Comparar</span>
+          </label>
+        </div>
+
+        <h2 class="plan-card__nombre">{{ item.plan.nombre }}</h2>
+        <p class="plan-card__aseguradora">{{ item.plan.aseguradora }}</p>
+
+        <p class="plan-card__precio">
+          <span class="plan-card__monto">{{ item.totalMensual | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
+          <span class="plan-card__periodo">/ mes estimado</span>
+        </p>
+
+        <dl class="plan-card__resumen">
+          <div class="plan-card__dato">
+            <dt>Deducible anual</dt>
+            <dd>{{ item.plan.resumen.deducible_anual | currency: 'USD' : 'symbol' : '1.0-0' }}</dd>
+          </div>
+          <div class="plan-card__dato">
+            <dt>Máx. desembolso anual</dt>
+            <dd>{{ item.plan.resumen.maximo_desembolso_anual | currency: 'USD' : 'symbol' : '1.0-0' }}</dd>
+          </div>
+          <div class="plan-card__dato">
+            <dt>Red</dt>
+            <dd>{{ item.plan.resumen.red }}</dd>
+          </div>
+        </dl>
+
+        <ul class="plan-card__beneficios">
+          <li>Médico general: {{ item.plan.beneficios.consultas.medico_general }}</li>
+          <li>Especialista: {{ item.plan.beneficios.consultas.especialista }}</li>
+          <li>Emergencias: {{ item.plan.beneficios.urgencias_y_hospital.sala_de_emergencias }}</li>
+        </ul>
+
+        <button
+          type="button"
+          class="btn-seleccionar"
+          [class.btn-seleccionar--activo]="planSeleccionadoId() === item.plan.id"
+          (click)="seleccionarPlan(item.plan.id)"
+          [attr.aria-pressed]="planSeleccionadoId() === item.plan.id"
+        >
+          {{ planSeleccionadoId() === item.plan.id ? 'Plan seleccionado' : 'Seleccionar plan' }}
+        </button>
+      </article>
+    }
+  </div>
+
+  @if (planesComparados().length >= 2) {
+    <div class="comparacion tarjeta">
+      <h2 class="comparacion__titulo">Comparación de planes</h2>
+      <div class="comparacion__tabla-wrap">
+        <table class="comparacion__tabla">
+          <thead>
+            <tr>
+              <th>Característica</th>
+              @for (item of planesComparados(); track item.plan.id) {
+                <th>{{ item.plan.nombre }} </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Precio mensual estimado</td>
+              @for (item of planesComparados(); track item.plan.id) {
+                <td><strong>{{ item.totalMensual | currency: 'USD' : 'symbol' : '1.2-2' }} </strong></td>
+              }
+            </tr>
+            <tr>
+              <td>Nivel</td>
+              @for (item of planesComparados(); track item.plan.id) { <td>{{ item.plan.nivel }}</td> }
+            </tr>
+            <tr>
+              <td>Deducible anual</td>
+              @for (item of planesComparados(); track item.plan.id) {
+                <td>{{ item.plan.resumen.deducible_anual | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+              }
+            </tr>
+            <tr>
+              <td>Máx. desembolso anual</td>
+              @for (item of planesComparados(); track item.plan.id) {
+                <td>{{ item.plan.resumen.maximo_desembolso_anual | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+              }
+            </tr>
+            <tr>
+              <td>Red</td>
+              @for (item of planesComparados(); track item.plan.id) { <td>{{ item.plan.resumen.red }}</td> }
+            </tr>
+            <tr>
+              <td>Médico general</td>
+              @for (item of planesComparados(); track item.plan.id) { <td>{{ item.plan.beneficios.consultas.medico_general }}</td> }
+            </tr>
+            <tr>
+              <td>Especialista</td>
+              @for (item of planesComparados(); track item.plan.id) { <td>{{ item.plan.beneficios.consultas.especialista }}</td> }
+            </tr>
+            <tr>
+              <td>Telemedicina</td>
+              @for (item of planesComparados(); track item.plan.id) { <td>{{ item.plan.beneficios.consultas.telemedicina }}</td> }
+            </tr>
+            <tr>
+              <td>Sala de emergencias</td>
+              @for (item of planesComparados(); track item.plan.id) { <td>{{ item.plan.beneficios.urgencias_y_hospital.sala_de_emergencias }}</td> }
+            </tr>
+            <tr>
+              <td>Hospitalización</td>
+              @for (item of planesComparados(); track item.plan.id) { <td>{{ item.plan.beneficios.urgencias_y_hospital.hospitalizacion }}</td> }
+            </tr>
+            <tr>
+              <td>Maternidad</td>
+              @for (item of planesComparados(); track item.plan.id) { <td>{{ item.plan.beneficios.urgencias_y_hospital.maternidad }}</td> }
+            </tr>
+            <tr>
+              <td>Medicamentos</td>
+              @for (item of planesComparados(); track item.plan.id) { <td>{{ item.plan.beneficios.medicamentos.recetados }}</td> }
+            </tr>
+            <tr>
+              <td>Dental básico</td>
+              @for (item of planesComparados(); track item.plan.id) { <td>{{ item.plan.beneficios.adicionales_incluidos.dental_basico ? 'Incluido' : 'No incluido' }}</td> }
+            </tr>
+            <tr>
+              <td>Visión básica</td>
+              @for (item of planesComparados(); track item.plan.id) { <td>{{ item.plan.beneficios.adicionales_incluidos.vision_basica ? 'Incluido' : 'No incluido' }}</td> }
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  } @else {
+    <p class="comparacion-ayuda">Selecciona “Comparar” en al menos 2 planes para verlos lado a lado.</p>
+  }
+
+  <div class="acciones">
+    <button type="button" class="btn-texto" (click)="volver()">Atrás</button>
+    <button type="button" class="btn-principal" (click)="continuar()">Continuar</button>
+  </div>
 </section>

@@ -7,6 +7,11 @@ export interface PrecioPersona {
   precioMensual: number;
 }
 
+export interface TotalCotizacion {
+  totalMensual: number;
+  desglose: PrecioPersona[];
+}
+
 export interface Cotizacion {
   tipoCobertura: TipoCobertura;
   personas: Persona[];

@@ -20,4 +20,13 @@ Le doy contexto a la IA sobre el diseño de las pantallas para generar los estil
 
 
 Segundo commit:
-Se agrega vista para datos , se crea funcionalidad para ¿Para quién es el plan? se crea  archivo utilidades para validar fechas y calcular edad, se crean validaciones correspondientes, se hace una una suscripción RxJS a valueChanges para que pueda hacer los cambios a cada cobertura
+Se agrega vista para datos personas, se crea funcionalidad para ¿Para quién es el plan? se crea  archivo utilidades para validar fechas y calcular edad, se crean validaciones correspondientes, se hace una una suscripción RxJS a valueChanges para que pueda hacer los cambios a cada cobertura.
+
+Tercer commit:
+Se completa vista planes y resumen le doy contexto a la IA para que me ayude a calcular el total mensual me coloca los metodos necesarios para hacer todo este calculo le doy instrucciones que me lo separe en un archivo dentro de domain para mantenerlo dentro de las reglas de negocio y me genera un archivo llamado pricing  y agilizar este proceso creo las vista necesarias y validaciones 
+Que contexto le di a la IA:
+planes-ejemplo.json → reglas_de_precio (fuente principal):
+“El precio mensual de cada persona sale de la tarifa de su rango de edad, tomando la columna fumador o no_fumador.”
+“Los rangos incluyen sus dos extremos (edad_min y edad_max). La edad se calcula con la fecha de nacimiento a la fecha de hoy.”
+“En el rango 0-17 la tarifa de fumador es igual a la de no fumador.”
+“El precio mensual total de la solicitud es la suma del precio de cada persona incluida.”

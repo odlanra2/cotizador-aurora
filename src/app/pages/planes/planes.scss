@@ -1,9 +1,320 @@
+.paso {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.paso__encabezado {
+  margin-bottom: 1.5rem;
+}
+
 .paso__titulo {
   margin: 0;
   color: #12355b;
   font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.15;
 }
 
 .paso__descripcion {
+  margin: 0.75rem 0 0;
   color: #4a5b6b;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.paso__contexto {
+  margin: 0.75rem 0 0;
+  color: #1b2b3a;
+  font-size: 0.95rem;
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.filtros__label {
+  font-weight: 700;
+  color: #12355b;
+}
+
+.filtros__opciones {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #b9d0d0;
+  background: #fff;
+  color: #12355b;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filtro-btn--activo {
+  background: #0f766e;
+  color: #fff;
+  border-color: #0f766e;
+}
+
+.filtro-btn:focus-visible,
+.btn-seleccionar:focus-visible,
+.btn-principal:focus-visible,
+.btn-texto:focus-visible {
+  outline: 3px solid #12355b;
+  outline-offset: 2px;
+}
+
+.mensaje-error {
+  margin: 0 0 1rem;
+  color: #b42318;
+  font-weight: 600;
+}
+
+.planes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.plan-card {
+  background: #fff;
+  border: 1px solid #d8e6e6;
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 14px rgba(18, 53, 91, 0.04);
+}
+
+.plan-card--seleccionado {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18);
+  background: #fbfefd;
+}
+
+.plan-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.plan-card__nivel {
+  margin: 0;
+  display: inline-flex;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #e7f6f4;
+  color: #0f766e;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.comparar-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #4a5b6b;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.comparar-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #0f766e;
+}
+
+.plan-card__nombre {
+  margin: 0;
+  color: #12355b;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.plan-card__aseguradora {
+  margin: 0.25rem 0 0;
+  color: #4a5b6b;
+  font-size: 0.92rem;
+}
+
+.plan-card__precio {
+  margin: 1rem 0;
+  color: #0f766e;
+}
+
+.plan-card__monto {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.plan-card__periodo {
+  color: #4a5b6b;
+  font-size: 0.95rem;
+  margin-left: 0.2rem;
+}
+
+.plan-card__resumen {
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.plan-card__dato {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+}
+
+.plan-card__dato dt {
+  color: #4a5b6b;
+}
+
+.plan-card__dato dd {
+  margin: 0;
+  color: #1b2b3a;
+  font-weight: 700;
+  text-align: right;
+}
+
+.plan-card__beneficios {
+  margin: 1rem 0;
+  padding-left: 1.1rem;
+  color: #4a5b6b;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.btn-seleccionar {
+  min-height: 48px;
+  margin-top: auto;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #0f766e;
+  background: #fff;
+  color: #0f766e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-seleccionar--activo {
+  background: #0f766e;
+  color: #fff;
+}
+
+.comparacion {
+  margin-top: 1.5rem;
+}
+
+.tarjeta {
+  background: #ffffff;
+  border: 1px solid #d8e6e6;
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.comparacion__titulo {
+  margin: 0 0 1rem;
+  color: #12355b;
+  font-size: 1.3rem;
+}
+
+.comparacion__tabla-wrap {
+  overflow-x: auto;
+}
+
+.comparacion__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.comparacion__tabla th,
+.comparacion__tabla td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid #e3ecec;
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.94rem;
+  color: #1b2b3a;
+}
+
+.comparacion__tabla th {
+  color: #12355b;
+  background: #f3f8f8;
+}
+
+.comparacion-ayuda {
+  margin: 1.25rem 0 0;
+  color: #4a5b6b;
+  font-size: 0.95rem;
+}
+
+.acciones {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn-principal {
+  min-height: 48px;
+  padding: 0.85rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #1b2b3a;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-texto {
+  min-height: 44px;
+  padding: 0.65rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: #12355b;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .planes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .planes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .btn-principal,
+  .btn-texto {
+    width: 100%;
+  }
+
+  .btn-texto {
+    text-align: center;
+  }
 }
