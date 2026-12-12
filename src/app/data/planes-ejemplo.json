@@ -1,0 +1,312 @@
+{
+  "_aviso": "MATERIAL FICTICIO para la prueba técnica de Well-Done Media. La aseguradora, los planes y los precios son inventados; no corresponden a ninguna aseguradora real. Confidencial: no compartir ni publicar.",
+  "moneda": "USD",
+  "reglas_de_precio": [
+    "El precio mensual de cada persona sale de la tarifa de su rango de edad, tomando la columna 'fumador' o 'no_fumador'.",
+    "Los rangos incluyen sus dos extremos (edad_min y edad_max). La edad se calcula con la fecha de nacimiento a la fecha de hoy.",
+    "En el rango 0-17 la tarifa de fumador es igual a la de no fumador.",
+    "El precio mensual total de la solicitud es la suma del precio de cada persona incluida."
+  ],
+  "planes": [
+    {
+      "id": "CS-BRO",
+      "aseguradora": "Caribe Salud",
+      "nombre": "Caribe Esencial",
+      "nivel": "Bronce",
+      "recargo_fumador_pct": 22,
+      "resumen": {
+        "deducible_anual": 6000,
+        "maximo_desembolso_anual": 8800,
+        "red": "Red regional"
+      },
+      "beneficios": {
+        "consultas": {
+          "medico_general": "$40",
+          "especialista": "$80",
+          "telemedicina": "Sin costo"
+        },
+        "urgencias_y_hospital": {
+          "sala_de_emergencias": "$150",
+          "hospitalizacion": "Cubre el 60 % después del deducible",
+          "maternidad": "No incluida"
+        },
+        "medicamentos": {
+          "recetados": "Genéricos con copago de $15"
+        },
+        "adicionales_incluidos": {
+          "dental_basico": false,
+          "vision_basica": false
+        }
+      },
+      "tarifas_mensuales": [
+        {
+          "edad_min": 0,
+          "edad_max": 17,
+          "no_fumador": 99.55,
+          "fumador": 99.55
+        },
+        {
+          "edad_min": 18,
+          "edad_max": 25,
+          "no_fumador": 144.8,
+          "fumador": 176.66
+        },
+        {
+          "edad_min": 26,
+          "edad_max": 35,
+          "no_fumador": 181.0,
+          "fumador": 220.82
+        },
+        {
+          "edad_min": 36,
+          "edad_max": 45,
+          "no_fumador": 226.25,
+          "fumador": 276.02
+        },
+        {
+          "edad_min": 46,
+          "edad_max": 55,
+          "no_fumador": 316.75,
+          "fumador": 386.44
+        },
+        {
+          "edad_min": 56,
+          "edad_max": 64,
+          "no_fumador": 470.6,
+          "fumador": 574.13
+        },
+        {
+          "edad_min": 65,
+          "edad_max": 120,
+          "no_fumador": 615.4,
+          "fumador": 750.79
+        }
+      ]
+    },
+    {
+      "id": "CS-PLA",
+      "aseguradora": "Caribe Salud",
+      "nombre": "Caribe Familiar",
+      "nivel": "Plata",
+      "recargo_fumador_pct": 25,
+      "resumen": {
+        "deducible_anual": 3000,
+        "maximo_desembolso_anual": 6500,
+        "red": "Red amplia"
+      },
+      "beneficios": {
+        "consultas": {
+          "medico_general": "$20",
+          "especialista": "$50",
+          "telemedicina": "Sin costo"
+        },
+        "urgencias_y_hospital": {
+          "sala_de_emergencias": "$90",
+          "hospitalizacion": "Cubre el 75 % después del deducible",
+          "maternidad": "Incluida después de 9 meses de espera"
+        },
+        "medicamentos": {
+          "recetados": "Genéricos $8, marca $30"
+        },
+        "adicionales_incluidos": {
+          "dental_basico": true,
+          "vision_basica": true
+        }
+      },
+      "tarifas_mensuales": [
+        {
+          "edad_min": 0,
+          "edad_max": 17,
+          "no_fumador": 141.9,
+          "fumador": 141.9
+        },
+        {
+          "edad_min": 18,
+          "edad_max": 25,
+          "no_fumador": 206.4,
+          "fumador": 258.0
+        },
+        {
+          "edad_min": 26,
+          "edad_max": 35,
+          "no_fumador": 258.0,
+          "fumador": 322.5
+        },
+        {
+          "edad_min": 36,
+          "edad_max": 45,
+          "no_fumador": 322.5,
+          "fumador": 403.12
+        },
+        {
+          "edad_min": 46,
+          "edad_max": 55,
+          "no_fumador": 451.5,
+          "fumador": 564.38
+        },
+        {
+          "edad_min": 56,
+          "edad_max": 64,
+          "no_fumador": 670.8,
+          "fumador": 838.5
+        },
+        {
+          "edad_min": 65,
+          "edad_max": 120,
+          "no_fumador": 877.2,
+          "fumador": 1096.5
+        }
+      ]
+    },
+    {
+      "id": "CS-ORO",
+      "aseguradora": "Caribe Salud",
+      "nombre": "Caribe Plus",
+      "nivel": "Oro",
+      "recargo_fumador_pct": 25,
+      "resumen": {
+        "deducible_anual": 1500,
+        "maximo_desembolso_anual": 5000,
+        "red": "Red amplia más hospitales premium"
+      },
+      "beneficios": {
+        "consultas": {
+          "medico_general": "$15",
+          "especialista": "$40",
+          "telemedicina": "Sin costo"
+        },
+        "urgencias_y_hospital": {
+          "sala_de_emergencias": "$75",
+          "hospitalizacion": "Cubre el 85 % después del deducible",
+          "maternidad": "Incluida después de 6 meses de espera"
+        },
+        "medicamentos": {
+          "recetados": "Genéricos $5, marca $25, especializados 20 %"
+        },
+        "adicionales_incluidos": {
+          "dental_basico": true,
+          "vision_basica": true
+        }
+      },
+      "tarifas_mensuales": [
+        {
+          "edad_min": 0,
+          "edad_max": 17,
+          "no_fumador": 183.7,
+          "fumador": 183.7
+        },
+        {
+          "edad_min": 18,
+          "edad_max": 25,
+          "no_fumador": 267.2,
+          "fumador": 334.0
+        },
+        {
+          "edad_min": 26,
+          "edad_max": 35,
+          "no_fumador": 334.0,
+          "fumador": 417.5
+        },
+        {
+          "edad_min": 36,
+          "edad_max": 45,
+          "no_fumador": 417.5,
+          "fumador": 521.88
+        },
+        {
+          "edad_min": 46,
+          "edad_max": 55,
+          "no_fumador": 584.5,
+          "fumador": 730.62
+        },
+        {
+          "edad_min": 56,
+          "edad_max": 64,
+          "no_fumador": 868.4,
+          "fumador": 1085.5
+        },
+        {
+          "edad_min": 65,
+          "edad_max": 120,
+          "no_fumador": 1135.6,
+          "fumador": 1419.5
+        }
+      ]
+    },
+    {
+      "id": "CS-PTN",
+      "aseguradora": "Caribe Salud",
+      "nombre": "Caribe Premier",
+      "nivel": "Platino",
+      "recargo_fumador_pct": 28,
+      "resumen": {
+        "deducible_anual": 500,
+        "maximo_desembolso_anual": 3500,
+        "red": "Red amplia más cobertura en el exterior de la isla"
+      },
+      "beneficios": {
+        "consultas": {
+          "medico_general": "$0",
+          "especialista": "$20",
+          "telemedicina": "Sin costo"
+        },
+        "urgencias_y_hospital": {
+          "sala_de_emergencias": "$40",
+          "hospitalizacion": "Cubre el 100 % después del deducible",
+          "maternidad": "Incluida sin espera"
+        },
+        "medicamentos": {
+          "recetados": "Genéricos $0, marca $10, especializados 10 %"
+        },
+        "adicionales_incluidos": {
+          "dental_basico": true,
+          "vision_basica": true
+        }
+      },
+      "tarifas_mensuales": [
+        {
+          "edad_min": 0,
+          "edad_max": 17,
+          "no_fumador": 248.6,
+          "fumador": 248.6
+        },
+        {
+          "edad_min": 18,
+          "edad_max": 25,
+          "no_fumador": 361.6,
+          "fumador": 462.85
+        },
+        {
+          "edad_min": 26,
+          "edad_max": 35,
+          "no_fumador": 452.0,
+          "fumador": 578.56
+        },
+        {
+          "edad_min": 36,
+          "edad_max": 45,
+          "no_fumador": 565.0,
+          "fumador": 723.2
+        },
+        {
+          "edad_min": 46,
+          "edad_max": 55,
+          "no_fumador": 791.0,
+          "fumador": 1012.48
+        },
+        {
+          "edad_min": 56,
+          "edad_max": 64,
+          "no_fumador": 1175.2,
+          "fumador": 1504.26
+        },
+        {
+          "edad_min": 65,
+          "edad_max": 120,
+          "no_fumador": 1536.8,
+          "fumador": 1967.1
+        }
+      ]
+    }
+  ]
+}

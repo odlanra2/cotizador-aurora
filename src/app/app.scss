@@ -1,0 +1,163 @@
+:host {
+  display: block;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f3f8f8;
+}
+
+.topbar {
+  background: #12355b;
+  color: #ffffff;
+}
+
+.topbar__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marca {
+  text-decoration: none;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.marca:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.marca__aurora {
+  color: #ffffff;
+}
+
+.marca__salud {
+  color: #2bb5a8;
+}
+
+.topbar__nota {
+  margin: 0;
+  color: #d7e7ef;
+  font-size: 0.95rem;
+}
+
+.contenido {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  box-sizing: border-box;
+}
+
+.pie {
+  border-top: 1px solid #d8e6e6;
+  background: #eef5f5;
+}
+
+.pie__texto {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  color: #4a5b6b;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .topbar__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contenido {
+    padding-top: 1.25rem;
+  }
+}
+
+.stepper {
+  margin-bottom: 2rem;
+}
+
+.stepper__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.stepper__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #4a5b6b;
+  background: #eef5f5;
+  border: 1px solid #d8e6e6;
+  font-weight: 700;
+  min-height: 48px;
+}
+
+.stepper__link:hover {
+  border-color: #9fcfc9;
+}
+
+.stepper__link:focus-visible {
+  outline: 3px solid #12355b;
+  outline-offset: 2px;
+}
+
+.stepper__numero {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #d8e6e6;
+  color: #12355b;
+  font-size: 0.9rem;
+  flex: 0 0 28px;
+}
+
+.stepper__etiqueta {
+  font-size: 0.95rem;
+}
+
+.stepper__link--activo {
+  background: #e7f6f4;
+  border-color: #0f766e;
+  color: #0f766e;
+}
+
+.stepper__link--activo .stepper__numero {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+@media (max-width: 800px) {
+  .stepper__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .stepper__lista {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,146 @@
+:host {
+  display: block;
+}
+
+.paso {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.paso__encabezado {
+  margin-bottom: 1.5rem;
+}
+
+.paso__titulo {
+  margin: 0;
+  color: #12355b;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.paso__descripcion {
+  margin: 0.75rem 0 0;
+  color: #4a5b6b;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 42rem;
+}
+
+.tarjeta {
+  background: #ffffff;
+  border: 1px solid #d8e6e6;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 14px rgba(18, 53, 91, 0.04);
+}
+
+.campo {
+  margin-bottom: 1.25rem;
+}
+
+.campo__label {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  color: #1b2b3a;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.campo__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.8rem 1rem;
+  border: 1px solid #9fb3c5;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: #1b2b3a;
+  background: #fff;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.campo__input::placeholder {
+  color: #7a8a99;
+}
+
+.campo__input:focus {
+  outline: none;
+  border-color: #0f766e;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+}
+
+.campo__input[aria-invalid='true'] {
+  border-color: #b42318;
+  box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.08);
+}
+
+.campo__ayuda {
+  margin: 0.45rem 0 0;
+  color: #4a5b6b;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.campo__error {
+  margin: 0.45rem 0 0;
+  color: #b42318;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.aviso-datos {
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1rem;
+  background: #f3f8f8;
+  border-radius: 10px;
+  color: #4a5b6b;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.acciones {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-principal {
+  min-height: 48px;
+  padding: 0.85rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #1b2b3a;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.05s ease;
+}
+
+.btn-principal:hover {
+  filter: brightness(0.97);
+}
+
+.btn-principal:active {
+  transform: translateY(1px);
+}
+
+.btn-principal:focus-visible {
+  outline: 3px solid #12355b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .tarjeta {
+    padding: 1.1rem;
+  }
+
+  .acciones {
+    justify-content: stretch;
+  }
+
+  .btn-principal {
+    width: 100%;
+  }
+}
