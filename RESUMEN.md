@@ -17,3 +17,7 @@ Creo un servicio de planes planes.service.ts que contine los metodos obtener tod
 Creo la primera vista con su formulario de registro fijandome del diseño de la imagen y los colores facilitados , coloco el header y footer en el archivo principal y creo un router que es el encargado de cambiar cada vista ademas le cree un guard para validar si hay un usuario registrado en las variables globales con signal para su reactividad
 
 Le doy contexto a la IA sobre el diseño de las pantallas para generar los estilos y asi poder avanzar mas rapido reviso que todo este bien algunos no se ajustaron bien y los ajusto.
+
+
+Segundo commit:
+Se agrega vista para datos , se crea funcionalidad para ¿Para quién es el plan? se crea  archivo utilidades para validar fechas y calcular edad, se crean validaciones correspondientes, se hace una una suscripción RxJS a valueChanges para que pueda hacer los cambios a cada cobertura

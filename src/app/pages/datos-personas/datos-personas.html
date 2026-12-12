@@ -1,4 +1,143 @@
 <section class="paso" aria-labelledby="titulo-datos">
-  <h1 id="titulo-datos" class="paso__titulo">Tus datos</h1>
-  <p class="paso__descripcion">Pantalla en construcción (siguiente paso).</p>
+  <div class="paso__encabezado">
+    <h1 id="titulo-datos" class="paso__titulo">Tus datos</h1>
+    <p class="paso__descripcion">
+      Cuéntanos para quién es el plan. Usamos la fecha de nacimiento y si la persona fuma para calcular el precio.
+    </p>
+  </div>
+
+  <form [formGroup]="formulario" (ngSubmit)="onSubmit()" novalidate>
+    <div class="tarjeta">
+      <fieldset class="grupo">
+        <legend class="grupo__legend">¿Para quién es el plan?</legend>
+        <div class="opciones-cobertura">
+          <label class="opcion-card" [class.opcion-card--activa]="tipoCobertura.value === 'solo-yo'">
+            <input
+              class="opcion-card__input"
+              type="radio"
+              formControlName="tipoCobertura"
+              value="solo-yo"
+            />
+            <span class="opcion-card__texto">
+              <span class="opcion-card__titulo">Solo para mí</span>
+              <span class="opcion-card__detalle">Cobertura individual</span>
+            </span>
+          </label>
+
+          <label class="opcion-card" [class.opcion-card--activa]="tipoCobertura.value === 'con-pareja'">
+            <input
+              class="opcion-card__input"
+              type="radio"
+              formControlName="tipoCobertura"
+              value="con-pareja"
+            />
+            <span class="opcion-card__texto">
+              <span class="opcion-card__titulo">Con mi pareja</span>
+              <span class="opcion-card__detalle">2 personas</span>
+            </span>
+          </label>
+
+          <label class="opcion-card" [class.opcion-card--activa]="tipoCobertura.value === 'familia'">
+            <input
+              class="opcion-card__input"
+              type="radio"
+              formControlName="tipoCobertura"
+              value="familia"
+            />
+            <span class="opcion-card__texto">
+              <span class="opcion-card__titulo">Con mi familia</span>
+              <span class="opcion-card__detalle">Pareja e hijos</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="personas" formArrayName="personas">
+      @for (persona of personas.controls; track $index; let i = $index) {
+        <div class="tarjeta persona" [formGroupName]="i">
+          <div class="persona__encabezado">
+            <h2 class="persona__titulo">{{ persona.controls.etiqueta.value }}</h2>
+            @if (puedeQuitar(i)) {
+              <button type="button" class="btn-secundario" (click)="quitarDependiente(i)">
+                Quitar
+              </button>
+            }
+          </div>
+
+          <div class="persona__campos">
+            <div class="campo">
+              <label class="campo__label" [for]="'fechaNacimiento-' + i">Fecha de nacimiento</label>
+              <input
+                class="campo__input"
+                [id]="'fechaNacimiento-' + i"
+                type="date"
+                formControlName="fechaNacimiento"
+                [max]="hoy"
+                [attr.aria-invalid]="campoInvalido(i, 'fechaNacimiento')"
+                [attr.aria-describedby]="'error-fecha-' + i"
+                required
+              />
+              @if (campoInvalido(i, 'fechaNacimiento')) {
+                <p class="campo__error" [id]="'error-fecha-' + i" role="alert">
+                  @if (persona.controls.fechaNacimiento.hasError('required')) {
+                    Ingresa la fecha de nacimiento.
+                  } @else if (persona.controls.fechaNacimiento.hasError('fechaFutura')) {
+                    La fecha no puede ser futura.
+                  } @else if (persona.controls.fechaNacimiento.hasError('edadFueraDeRango')) {
+                    Ingresa una fecha válida (edad máxima 120 años).
+                  } @else {
+                    Ingresa una fecha de nacimiento válida.
+                  }
+                </p>
+              }
+            </div>
+
+            <div class="campo">
+              <fieldset class="grupo grupo--compacto">
+                <legend class="campo__label">¿Fuma?</legend>
+                <p class="campo__ayuda">Esta información nos ayuda a calcular el precio de tu cotización.</p>
+                <div class="opciones-fuma">
+                  <label class="opcion-radio">
+                    <input
+                      type="radio"
+                      formControlName="fuma"
+                      [value]="false"
+                      [attr.name]="'fuma-' + i"
+                    />
+                    <span>No</span>
+                  </label>
+                  <label class="opcion-radio">
+                    <input
+                      type="radio"
+                      formControlName="fuma"
+                      [value]="true"
+                      [attr.name]="'fuma-' + i"
+                    />
+                    <span>Sí</span>
+                  </label>
+                </div>
+                @if (campoInvalido(i, 'fuma')) {
+                  <p class="campo__error" role="alert">Selecciona una opción.</p>
+                }
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (tipoCobertura.value === 'familia') {
+      <div class="agregar-persona">
+        <button type="button" class="btn-secundario" (click)="agregarDependiente()">
+          + Agregar persona
+        </button>
+      </div>
+    }
+
+    <div class="acciones">
+      <button type="button" class="btn-texto" (click)="volver()">Atrás</button>
+      <button type="submit" class="btn-principal">Continuar</button>
+    </div>
+  </form>
 </section>
