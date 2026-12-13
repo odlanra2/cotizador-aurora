@@ -34,5 +34,7 @@ Agrego pruebas automáticas para la función de precios
 - Grupo de varias personas.
 - Validación de la regla 0-17 (fumador/no fumador).
 
+Quinto commit:
+Se hacen ajuste de estilos 
 
 
