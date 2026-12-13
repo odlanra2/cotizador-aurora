@@ -1,75 +1,37 @@
 <section class="paso" aria-labelledby="titulo-resumen">
   <div class="paso__encabezado">
-    <h1 id="titulo-resumen" class="paso__titulo">Resumen de tu cotización</h1>
-    <p class="paso__descripcion">
+    <h1 id="titulo-resumen" class="paso__titulo">
       @if (usuario()) {
-        {{ usuario()!.nombre }}, esta es la cotización estimada para tu plan.
+        Tu cotización, {{ usuario()!.nombre }}
       } @else {
-        Esta es la cotización estimada para tu plan.
+        Tu cotización
       }
-    </p>
+    </h1>
   </div>
 
   @if (plan() && cotizacion()) {
-    <div class="resumen-grid">
-      <div class="tarjeta">
-        <p class="tarjeta__etiqueta">Plan seleccionado</p>
-        <h2 class="plan-nombre">{{ plan()!.nombre }}</h2>
-        <p class="plan-meta">{{ plan()!.aseguradora }} · Nivel {{ plan()!.nivel }}</p>
+    <div class="tarjeta">
+      <h2 class="plan-nombre">Resumen</h2>
 
-        <p class="precio-total">
-          <span class="precio-total__monto">{{ cotizacion()!.totalMensual | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
-          <span class="precio-total__periodo">/ mes estimado</span>
-        </p>
-
-        <dl class="datos-plan">
-          <div class="datos-plan__fila">
-            <dt>Cobertura</dt>
-            <dd>{{ etiquetaCobertura() }}</dd>
-          </div>
-          <div class="datos-plan__fila">
-            <dt>Deducible anual</dt>
-            <dd>{{ plan()!.resumen.deducible_anual | currency: 'USD' : 'symbol' : '1.0-0' }}</dd>
-          </div>
-          <div class="datos-plan__fila">
-            <dt>Máx. desembolso anual</dt>
-            <dd>{{ plan()!.resumen.maximo_desembolso_anual | currency: 'USD' : 'symbol' : '1.0-0' }}</dd>
-          </div>
-          <div class="datos-plan__fila">
-            <dt>Red</dt>
-            <dd>{{ plan()!.resumen.red }}</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="tarjeta">
-        <p class="tarjeta__etiqueta">Personas incluidas</p>
-        <div class="personas-lista">
-          @for (item of cotizacion()!.desglose; track $index) {
-            <div class="persona-item">
-              <div>
-                <p class="persona-item__nombre">{{ item.persona.etiqueta }}</p>
-                <p class="persona-item__detalle">
-                  {{ item.edad }} años · {{ item.persona.fuma ? 'Fumador(a)' : 'No fumador(a)' }}
-                </p>
-              </div>
-              <p class="persona-item__precio">{{ item.precioMensual | currency: 'USD' : 'symbol' : '1.2-2' }}</p>
-            </div>
-          }
+      <dl class="resumen-datos">
+        <div class="resumen-datos__fila">
+          <dt>Plan:</dt>
+          <dd>{{ plan()!.nombre }}</dd>
         </div>
-
-        <div class="total-linea">
-          <span>Total mensual estimado</span>
-          <strong>{{ cotizacion()!.totalMensual | currency: 'USD' : 'symbol' : '1.2-2' }}</strong>
+        <div class="resumen-datos__fila">
+          <dt>Personas:</dt>
+          <dd>{{ cotizacion()!.desglose.length }}</dd>
         </div>
-      </div>
-    </div>
+        <div class="resumen-datos__fila resumen-datos__fila--precio">
+          <dt>Precio mensual estimado:</dt>
+          <dd>
+            <span class="precio-total__monto">{{ cotizacion()!.totalMensual | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
+          </dd>
+        </div>
+      </dl>
 
-    <div class="tarjeta tarjeta--nota">
-      <h2 class="nota__titulo">Siguiente paso</h2>
       <p class="nota__texto">
-        Un asesor de Aurora Salud revisará esta cotización contigo y te confirmará el precio final y la cobertura.
-        El precio mostrado es una estimación basada en los datos que ingresaste.
+        El precio es una estimación basada en los datos que ingresaste. Un asesor de Aurora Salud te confirmará el precio final y la cobertura.
       </p>
     </div>
 

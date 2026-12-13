@@ -1,15 +1,15 @@
 <section class="paso" aria-labelledby="titulo-datos">
   <div class="paso__encabezado">
-    <h1 id="titulo-datos" class="paso__titulo">Tus datos</h1>
+    <h1 id="titulo-datos" class="paso__titulo">¿Para quién es el plan?</h1>
     <p class="paso__descripcion">
-      Cuéntanos para quién es el plan. Usamos la fecha de nacimiento y si la persona fuma para calcular el precio.
+      Elije una opción y cuéntanos la edad de cada persona para calcular tu precio mensual.
     </p>
   </div>
 
   <form [formGroup]="formulario" (ngSubmit)="onSubmit()" novalidate>
-    <div class="tarjeta">
+    <div class="bloque-cobertura">
       <fieldset class="grupo">
-        <legend class="grupo__legend">¿Para quién es el plan?</legend>
+
         <div class="opciones-cobertura">
           <label class="opcion-card" [class.opcion-card--activa]="tipoCobertura.value === 'solo-yo'">
             <input
@@ -96,7 +96,6 @@
             <div class="campo">
               <fieldset class="grupo grupo--compacto">
                 <legend class="campo__label">¿Fuma?</legend>
-                <p class="campo__ayuda">Esta información nos ayuda a calcular el precio de tu cotización.</p>
                 <div class="opciones-fuma">
                   <label class="opcion-radio">
                     <input
@@ -105,7 +104,7 @@
                       [value]="false"
                       [attr.name]="'fuma-' + i"
                     />
-                    <span>No</span>
+                    <span>No fuma</span>
                   </label>
                   <label class="opcion-radio">
                     <input
@@ -114,7 +113,7 @@
                       [value]="true"
                       [attr.name]="'fuma-' + i"
                     />
-                    <span>Sí</span>
+                    <span>Sí fuma</span>
                   </label>
                 </div>
                 @if (campoInvalido(i, 'fuma')) {

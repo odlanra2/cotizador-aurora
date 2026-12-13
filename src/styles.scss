@@ -30,3 +30,14 @@ select,
 textarea {
   font: inherit;
 }
+
+:root {
+  /* Ancho compartido por el stepper y el contenido de cada paso.
+     Cambia este valor y ambos crecen juntos sin desalinearse. */
+  --ancho-paso: 960px;
+}
+
+.paso {
+  max-width: var(--ancho-paso);
+  margin: 0 auto;
+}

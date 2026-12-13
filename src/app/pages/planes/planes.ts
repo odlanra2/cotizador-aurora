@@ -6,8 +6,6 @@ import { PlanesService } from '../../data/planes.service';
 import { NivelPlan, Plan } from '../../domain/entities/plan.entity';
 import { calcularTotalMensual } from '../../domain/pricing';
 
-type FiltroNivel = 'Todos' | NivelPlan;
-
 interface PlanCotizado {
   plan: Plan;
   totalMensual: number;
@@ -24,8 +22,8 @@ export class PlanesPage implements OnInit {
   private readonly state = inject(CotizadorStateService);
   private readonly router = inject(Router);
 
-  readonly niveles: FiltroNivel[] = ['Todos', 'Bronce', 'Plata', 'Oro', 'Platino'];
-  readonly filtroNivel = signal<FiltroNivel>('Todos');
+  readonly niveles: NivelPlan[] = ['Bronce', 'Plata', 'Oro', 'Platino'];
+  readonly filtrosNivel = signal<NivelPlan[]>([]);
   readonly planesCotizados = signal<PlanCotizado[]>([]);
   readonly idsComparacion = signal<string[]>([]);
   readonly planSeleccionadoId = signal<string | null>(null);
@@ -36,10 +34,10 @@ export class PlanesPage implements OnInit {
   readonly tipoCobertura = this.state.tipoCobertura;
 
   readonly planesFiltrados = computed(() => {
-    const filtro = this.filtroNivel();
+    const filtros = this.filtrosNivel();
     const planes = this.planesCotizados();
-    if (filtro === 'Todos') return planes;
-    return planes.filter((p) => p.plan.nivel === filtro);
+    if (filtros.length === 0) return planes;
+    return planes.filter((p) => filtros.includes(p.plan.nivel));
   });
 
   readonly planesComparados = computed(() => {
@@ -68,8 +66,21 @@ export class PlanesPage implements OnInit {
     }
   }
 
-  setFiltro(nivel: FiltroNivel): void {
-    this.filtroNivel.set(nivel);
+  seleccionarTodos(): void {
+    this.filtrosNivel.set([]);
+  }
+
+  estaNivelActivo(nivel: NivelPlan): boolean {
+    return this.filtrosNivel().includes(nivel);
+  }
+
+  toggleNivel(nivel: NivelPlan): void {
+    const actual = this.filtrosNivel();
+    if (actual.includes(nivel)) {
+      this.filtrosNivel.set(actual.filter((n) => n !== nivel));
+    } else {
+      this.filtrosNivel.set([...actual, nivel]);
+    }
   }
 
   estaEnComparacion(id: string): boolean {
@@ -80,7 +91,6 @@ export class PlanesPage implements OnInit {
     this.mensajeError.set('');
     const actual = this.idsComparacion();
     if (actual.includes(id)) {
-      console.log('removiendo');
       this.idsComparacion.set(actual.filter((x) => x !== id));
       return;
     }

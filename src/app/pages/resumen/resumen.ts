@@ -17,8 +17,6 @@ export class ResumenPage implements OnInit {
   private readonly router = inject(Router);
 
   readonly usuario = this.state.usuario;
-  readonly tipoCobertura = this.state.tipoCobertura;
-  readonly personas = this.state.personas;
   readonly plan = signal<Plan | null>(null);
   readonly cotizacion = signal<TotalCotizacion | null>(null);
 
@@ -37,14 +35,6 @@ export class ResumenPage implements OnInit {
 
     this.plan.set(plan);
     this.cotizacion.set(calcularTotalMensual(plan, personas));
-  }
-
-  etiquetaCobertura(): string {
-    const tipo = this.tipoCobertura();
-    const n = this.personas().length;
-    if (tipo === 'solo-yo') return 'Solo para mí';
-    if (tipo === 'con-pareja') return 'Con mi pareja';
-    return `Con mi familia (${n} personas)`;
   }
 
   volver(): void {

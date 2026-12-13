@@ -12,13 +12,22 @@
   <div class="filtros" aria-label="Filtrar por nivel">
     <span class="filtros__label">Nivel:</span>
     <div class="filtros__opciones">
+      <button
+        type="button"
+        class="filtro-btn"
+        [class.filtro-btn--activo]="filtrosNivel().length === 0"
+        (click)="seleccionarTodos()"
+        [attr.aria-pressed]="filtrosNivel().length === 0"
+      >
+        Todos
+      </button>
       @for (nivel of niveles; track nivel) {
         <button
           type="button"
           class="filtro-btn"
-          [class.filtro-btn--activo]="filtroNivel() === nivel"
-          (click)="setFiltro(nivel)"
-          [attr.aria-pressed]="filtroNivel() === nivel"
+          [class.filtro-btn--activo]="estaNivelActivo(nivel)"
+          (click)="toggleNivel(nivel)"
+          [attr.aria-pressed]="estaNivelActivo(nivel)"
         >
           {{ nivel }}
         </button>
@@ -33,18 +42,7 @@
   <div class="planes-grid">
     @for (item of planesFiltrados(); track item.plan.id) {
       <article class="plan-card" [class.plan-card--seleccionado]="planSeleccionadoId() === item.plan.id">
-        <div class="plan-card__top">
-          <p class="plan-card__nivel">{{ item.plan.nivel }}</p>
-          <label class="comparar-check">
-            <input
-              type="checkbox"
-              [checked]="estaEnComparacion(item.plan.id)"
-              (change)="toggleComparacion(item.plan.id)"
-              [attr.aria-label]="'Comparar ' + item.plan.nombre"
-            />
-            <span>Comparar</span>
-          </label>
-        </div>
+        <p class="plan-card__nivel">{{ item.plan.nivel }}</p>
 
         <h2 class="plan-card__nombre">{{ item.plan.nombre }}</h2>
         <p class="plan-card__aseguradora">{{ item.plan.aseguradora }}</p>
@@ -60,20 +58,24 @@
             <dd>{{ item.plan.resumen.deducible_anual | currency: 'USD' : 'symbol' : '1.0-0' }}</dd>
           </div>
           <div class="plan-card__dato">
-            <dt>Máx. desembolso anual</dt>
-            <dd>{{ item.plan.resumen.maximo_desembolso_anual | currency: 'USD' : 'symbol' : '1.0-0' }}</dd>
+            <dt>Copago médico general</dt>
+            <dd>{{ item.plan.beneficios.consultas.medico_general }}</dd>
           </div>
           <div class="plan-card__dato">
-            <dt>Red</dt>
-            <dd>{{ item.plan.resumen.red }}</dd>
+            <dt>Telemedicina</dt>
+            <dd>{{ item.plan.beneficios.consultas.telemedicina }}</dd>
           </div>
         </dl>
 
-        <ul class="plan-card__beneficios">
-          <li>Médico general: {{ item.plan.beneficios.consultas.medico_general }}</li>
-          <li>Especialista: {{ item.plan.beneficios.consultas.especialista }}</li>
-          <li>Emergencias: {{ item.plan.beneficios.urgencias_y_hospital.sala_de_emergencias }}</li>
-        </ul>
+        <label class="comparar-check">
+          <input
+            type="checkbox"
+            [checked]="estaEnComparacion(item.plan.id)"
+            (change)="toggleComparacion(item.plan.id)"
+            [attr.aria-label]="'Comparar ' + item.plan.nombre"
+          />
+          <span>Comparar</span>
+        </label>
 
         <button
           type="button"
@@ -82,7 +84,7 @@
           (click)="seleccionarPlan(item.plan.id)"
           [attr.aria-pressed]="planSeleccionadoId() === item.plan.id"
         >
-          {{ planSeleccionadoId() === item.plan.id ? 'Plan seleccionado' : 'Seleccionar plan' }}
+          Elegir
         </button>
       </article>
     }
